@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZORODZAYI - New Quotation</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
+  body{background:#f2f4f7;padding:20px}
+  .container{max-width:800px;margin:auto;background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.1)}
+  .header{background:#0f2a44;color:white;padding:25px;display:flex;justify-content:space-between;align-items:center}
+  .header h1{font-size:28px;letter-spacing:1px}
+  .header h1 span{color:#f5a623}
+  .header p{font-size:13px;opacity:0.8}
+  .body{padding:25px}
+  h2{font-size:18px;margin-bottom:15px;color:#0f2a44}
+  .row{display:flex;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+  .row input{flex:1;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:14px;min-width:140px}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th{background:#0f2a44;color:white;padding:10px;text-align:left;font-size:13px}
+  td{padding:8px;border-bottom:1px solid #eee}
+  td input{width:100%;padding:8px;border:1px solid #ddd;border-radius:6px}
+  .add-btn{background:#f5a623;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:12px}
+  .totals{background:#f8f9fb;padding:18px;border-radius:10px;margin-top:20px}
+  .totals div{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+  .totals .total{font-size:20px;font-weight:bold;color:#0f2a44;border-top:2px solid #ddd;margin-top:8px;padding-top:10px}
+  .profit{color:green;font-weight:bold}
+  .profit.loss{color:red}
+  .actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+  .actions button{flex:1;padding:14px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:15px}
+  .pdf{background:#0f2a44;color:white}
+  .wa{background:#25D366;color:white}
+  .footer{text-align:center;padding:12px;font-size:12px;color:#888}
+  @media print{body{background:white;padding:0}.add-btn,.actions{display:none}}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>ZORO<span>DZAYI</span></h1>
+      <p>Smart Business Management for Contractors</p>
+    </div>
+    <div style="text-align:right">
+      <p style="font-size:18px;font-weight:bold">QUOTATION</p>
+      <p id="quoteNo">#ZOR-001</p>
+      <p id="date"></p>
+    </div>
+  </div>
+
+  <div class="body">
+    <h2>1. Customer Details</h2>
+    <div class="row">
+      <input id="custName" placeholder="Customer Name - e.g. Mr. Moyo">
+      <input id="custPhone" placeholder="Phone / WhatsApp - e.g. 077...">
+    </div>
+    <div class="row">
+      <input id="jobTitle" placeholder="Job Description - e.g. Build Boundary Wall">
+      <input id="myCost" type="number" placeholder="My Total Cost (R) - what it costs me" oninput="calc()">
+    </div>
+
+    <h2>2. Costing - Items & Labour</h2>
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Qty</th><th>Price (R)</th><th>Total</th><th></th></tr>
+      </thead>
+      <tbody id="items">
+        <tr>
+          <td><input value="Bricks" placeholder="Item"></td>
+          <td><input type="number" value="100" oninput="calc()"></td>
+          <td><input type="number" value="5" oninput="calc()"></td>
+          <td class="lineTotal">R 500</td>
+          <td><button onclick="this.closest('tr').remove();calc()">❌</button></td>
+        </tr>
+        <tr>
+          <td><input value="Cement" placeholder="Item"></td>
+          <td><input type="number" value="10" oninput="calc()"></td>
+          <td><input type="number" value="120" oninput="calc()"></td>
+          <td class="lineTotal">R 1200</td>
+          <td><button onclick="this.closest('tr').remove();calc()">❌</button></td>
+        </tr>
+        <tr>
+          <td><input value="Labour" placeholder="Item"></td>
+          <td><input type="number" value="1" oninput="calc()"></td>
+          <td><input type="number" value="1500" oninput="calc()"></td>
+          <td class="lineTotal">R 1500</td>
+          <td><button onclick="this.closest('tr').remove();calc()">❌</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <button class="add-btn" onclick="addRow()">+ Add Item</button>
+
+    <div class="totals">
+      <div><span>Subtotal:</span><span id="subtotal">R 0</span></div>
+      <div><span>VAT (15%):</span><span id="vat">R 0</span></div>
+      <div class="total"><span>TOTAL QUOTATION:</span><span id="grandTotal">R 0</span></div>
+      <div><span>Your Profit:</span><span id="profit" class="profit">R 0</span></div>
+      <div><span>Profit Margin:</span><span id="margin">0%</span></div>
+    </div>
+
+    <div class="actions">
+      <button class="pdf" onclick="window.print()">📄 Generate PDF / Print</button>
+      <button class="wa" onclick="shareWA()">💬 Share on WhatsApp</button>
+    </div>
+    <p style="text-align:center;margin-top:10px;font-size:13px;color:#888">This quotation is valid for 14 days. Thank you for choosing ZORODZAYI.</p>
+  </div>
+  <div class="footer">ZORODZAYI by CIPI Consulting Solutions • Built by Junior Developer Demo</div>
+</div>
+
+<script>
+document.getElementById('date').innerText = new Date().toDateString();
+function addRow(){
+  let tr = document.createElement('tr');
+  tr.innerHTML = `<td><input placeholder="Item"></td><td><input type="number" value="1" oninput="calc()"></td><td><input type="number" value="0" oninput="calc()"></td><td class="lineTotal">R 0</td><td><button onclick="this.closest('tr').remove();calc()">❌</button></td>`;
+  document.getElementById('items').appendChild(tr);
+}
+function calc(){
+  let rows = document.querySelectorAll('#items tr');
+  let sub = 0;
+  rows.forEach(r=>{
+    let qty = Number(r.querySelectorAll('input')[1].value || 0);
+    let price = Number(r.querySelectorAll('input')[2].value || 0);
+    let line = qty * price;
+    r.querySelector('.lineTotal').innerText = 'R ' + line.toFixed(2);
+    sub += line;
+  });
+  let vat = sub * 0.15;
+  let total = sub + vat;
+  let myCost = Number(document.getElementById('myCost').value || 0);
+  let profit = total - myCost - sub + sub; // profit = total - myCost
+  // Simpler: profit = total - myCost, but if myCost is 0, show total - sub cost? Let's use total - myCost if myCost entered
+  if(myCost === 0) profit = 0;
+  else profit = total - myCost;
+
+  document.getElementById('subtotal').innerText = 'R ' + sub.toFixed(2);
+  document.getElementById('vat').innerText = 'R ' + vat.toFixed(2);
+  document.getElementById('grandTotal').innerText = 'R ' + total.toFixed(2);
+  let pEl = document.getElementById('profit');
+  pEl.innerText = 'R ' + profit.toFixed(2);
+  pEl.className = profit < 0 ? 'profit loss' : 'profit';
+  let margin = total > 0 ? (profit/total*100) : 0;
+  document.getElementById('margin').innerText = margin.toFixed(1) + '%';
+}
+function shareWA(){
+  let name = document.getElementById('custName').value || 'Customer';
+  let total = document.getElementById('grandTotal').innerText;
+  let job = document.getElementById('jobTitle').value || 'Job';
+  let text = `Hello ${name}, here is your ZORODZAYI Quotation for: ${job}. Total: ${total}. Valid for 14 days. Thank you!`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+calc();
+</script>
+</body>
+</html>
