@@ -1,186 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New Quotation</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotation - Blessing Investment</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
-  body{background:#f2f4f7;padding:20px}
-  .container{max-width:800px;margin:auto;background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.1)}
-  .header{background:#0f2a44;color:white;padding:25px;display:flex;justify-content:space-between;align-items:center}
-  .header h1{font-size:24px;letter-spacing:0.5px}
-  .header p{font-size:13px;opacity:0.8}
-  .body{padding:25px}
-  h2{font-size:18px;margin-bottom:15px;color:#0f2a44}
-  .row{display:flex;gap:12px;margin-bottom:15px;flex-wrap:wrap}
-  .row input, .row select{flex:1;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:14px;min-width:140px}
-  .row select{background:white;cursor:pointer}
-  table{width:100%;border-collapse:collapse;margin-top:10px}
-  th{background:#0f2a44;color:white;padding:10px;text-align:left;font-size:13px}
-  td{padding:8px;border-bottom:1px solid #eee}
-  td input{width:100%;padding:8px;border:1px solid #ddd;border-radius:6px}
-  .add-btn{background:#f5a623;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:12px}
-  .totals{background:#f8f9fb;padding:18px;border-radius:10px;margin-top:20px}
-  .totals div{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
-  .totals .total{font-size:20px;font-weight:bold;color:#0f2a44;border-top:2px solid #ddd;margin-top:8px;padding-top:10px}
-  .profit{color:green;font-weight:bold}
-  .profit.loss{color:red}
-  .actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
-  .actions button{flex:1;padding:14px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:15px}
-  .pdf{background:#0f2a44;color:white}
-  .wa{background:#25D366;color:white}
-  .footer{text-align:center;padding:12px;font-size:12px;color:#888}
-  @media print{body{background:white;padding:0}.add-btn,.actions,.no-print{display:none}}
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f1f5f9;padding:16px}
+.wrap{max-width:900px;margin:auto;background:#fff;border-radius:12px;padding:20px}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{width:90px;height:90px;background:#f3f4f6;border:2px dashed #d1d5db;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:bold;color:#6b7280;overflow:hidden}.logo img{width:100%;height:100%;object-fit:contain}
+h1{margin:0;font-size:28px}h2{margin:0}
+label{font-size:12px;color:#6b7280;display:block;margin-bottom:4px}input,select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;align-items:end}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:1fr}}
+.btn{border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}.btn-dark{background:#111827;color:#fff}.btn-green{background:#16a34a;color:#fff}.btn-grey{background:#e5e7eb}.btn-red{background:#dc2626;color:#fff}
+.box{margin-top:16px;border-top:1px solid #eee;padding-top:14px}
+table{width:100%;border-collapse:collapse}th{font-size:12px;text-align:left;background:#f9fafb;padding:9px}td{padding:10px 9px;border-bottom:1px solid #f3f4f6;font-size:14px}
+@media print{body{background:#fff;padding:0}.no-print{display:none!important}}
 </style>
 </head>
 <body>
-
-<div class="container">
-  <div class="header">
-    <div>
-      <h1 id="displayBizName">Your Business Name</h1>
-      <p id="displayBizDetails">Address • Phone • Email • Reg No</p>
-      <p style="margin-top:6px;font-size:11px;opacity:0.6">QUOTATION</p>
-    </div>
-    <div style="text-align:right">
-      <p id="quoteNo">#ZOR-001</p>
-      <p id="date"></p>
-    </div>
-  </div>
-
-  <div class="body">
-    <h2>0. My Business Details</h2>
-    <div class="row">
-      <input id="bizName" placeholder="Business Name - e.g. Blessing Investments PTY LTD" oninput="calc()" value="Blessing Investments PTY LTD">
-      <input id="bizReg" placeholder="Company Reg No. - e.g. 2024/123456/07" oninput="calc()">
-    </div>
-    <div class="row">
-      <input id="bizAddress" placeholder="Business Address" oninput="calc()">
-      <input id="bizPhone" placeholder="Business Phone / WhatsApp" oninput="calc()">
-    </div>
-    <div class="row">
-      <input id="bizEmail" placeholder="Business Email" oninput="calc()">
-      <select id="currency" onchange="calc()">
-        <option value="R">ZAR - Rand (R)</option>
-        <option value="$">USD - Dollar ($)</option>
-        <option value="€">EUR - Euro (€)</option>
-        <option value="£">GBP - Pound (£)</option>
-        <option value="Z$">ZWL - Zim Dollar (Z$)</option>
-        <option value="P">BWP - Pula (P)</option>
-      </select>
-    </div>
-
-    <h2>1. Customer Details</h2>
-    <div class="row">
-      <input id="custName" placeholder="Customer Name - e.g. Mr. Moyo">
-      <input id="custPhone" placeholder="Phone / WhatsApp - e.g. 077...">
-    </div>
-    <div class="row">
-      <input id="jobTitle" placeholder="Job Description - e.g. Build Boundary Wall">
-      <input id="myCost" type="number" placeholder="My Total Cost - what it costs me" oninput="calc()">
-    </div>
-
-    <h2>2. Costing - Items & Labour</h2>
-    <table>
-      <thead>
-        <tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th><th class="no-print"></th></tr>
-      </thead>
-      <tbody id="items">
-        <tr>
-          <td><input value="Bricks" placeholder="Item"></td>
-          <td><input type="number" value="100" oninput="calc()"></td>
-          <td><input type="number" value="5" oninput="calc()"></td>
-          <td class="lineTotal">R 500.00</td>
-          <td class="no-print"><button onclick="this.closest('tr').remove();calc()">❌</button></td>
-        </tr>
-        <tr>
-          <td><input value="Cement" placeholder="Item"></td>
-          <td><input type="number" value="10" oninput="calc()"></td>
-          <td><input type="number" value="120" oninput="calc()"></td>
-          <td class="lineTotal">R 1200.00</td>
-          <td class="no-print"><button onclick="this.closest('tr').remove();calc()">❌</button></td>
-        </tr>
-        <tr>
-          <td><input value="Labour" placeholder="Item"></td>
-          <td><input type="number" value="1" oninput="calc()"></td>
-          <td><input type="number" value="1500" oninput="calc()"></td>
-          <td class="lineTotal">R 1500.00</td>
-          <td class="no-print"><button onclick="this.closest('tr').remove();calc()">❌</button></td>
-        </tr>
-      </tbody>
-    </table>
-    <button class="add-btn no-print" onclick="addRow()">+ Add Item</button>
-
-    <div class="totals">
-      <div><span>Subtotal:</span><span id="subtotal">R 0.00</span></div>
-      <div><span>VAT (15%):</span><span id="vat">R 0.00</span></div>
-      <div class="total"><span>TOTAL QUOTATION:</span><span id="grandTotal">R 0.00</span></div>
-      <div><span>Your Profit:</span><span id="profit" class="profit">R 0.00</span></div>
-      <div><span>Profit Margin:</span><span id="margin">0%</span></div>
-    </div>
-
-    <div class="actions">
-      <button class="pdf" onclick="window.print()">📄 Generate PDF / Print</button>
-      <button class="wa" onclick="shareWA()">💬 Share on WhatsApp</button>
-    </div>
-    <p style="text-align:center;margin-top:10px;font-size:13px;color:#888">This quotation is valid for 14 days. Thank you for choosing <span id="footerBizName">Blessing Investments PTY LTD</span>.</p>
-  </div>
-  <div class="footer">Powered by ZORODZAYI • Smart Business Management for Contractors</div>
+<div class="wrap">
+<div class="top">
+<div style="display:flex;gap:14px"><div class="logo" id="logoPreview">LOGO<br>HERE</div>
+<div><h1 id="compNameShow">Blessing Investment</h1><p id="compInfo" style="margin:6px 0 0;color:#6b7280;font-size:13px;line-height:1.5">Professional Quotation<br>Your Phone | Your Email | Your Address</p></div></div>
+<div style="text-align:right"><h2>QUOTATION</h2><p style="color:#6b7280;font-size:13px">Quotation No: <b>Q-001</b><br>Date: <span id="qDate"></span></p></div>
 </div>
 
-<script>
-document.getElementById('date').innerText = new Date().toDateString();
-function getCur(){ return document.getElementById('currency').value; }
-function addRow(){
-  let tr = document.createElement('tr');
-  let cur = getCur();
-  tr.innerHTML = `<td><input placeholder="Item"></td><td><input type="number" value="1" oninput="calc()"></td><td><input type="number" value="0" oninput="calc()"></td><td class="lineTotal">${cur} 0.00</td><td class="no-print"><button onclick="this.closest('tr').remove();calc()">❌</button></td>`;
-  document.getElementById('items').appendChild(tr);
-}
-function calc(){
-  let cur = getCur();
-  let bizName = document.getElementById('bizName').value || 'Your Business Name';
-  document.getElementById('displayBizName').innerText = bizName;
-  document.getElementById('footerBizName').innerText = bizName;
-  let addr = document.getElementById('bizAddress').value;
-  let phone = document.getElementById('bizPhone').value;
-  let email = document.getElementById('bizEmail').value;
-  let reg = document.getElementById('bizReg').value;
-  let details = [addr, phone, email, reg ? 'Reg: ' + reg : ''].filter(Boolean).join(' • ');
-  document.getElementById('displayBizDetails').innerText = details || 'Address • Phone • Email • Reg No';
+<div class="box"><h3>Your Business - Fill Once Here</h3><div class="grid2">
+<div><label>Company Name - Your Real Business</label><input id="compName" value="Blessing Investment" oninput="updateHeader()"></div>
+<div><label>Phone</label><input id="compPhone" placeholder="Phone" oninput="updateHeader()"></div>
+<div><label>Email</label><input id="compEmail" placeholder="Email" oninput="updateHeader()"></div>
+<div><label>Address</label><input id="compAddress" placeholder="Address" oninput="updateHeader()"></div>
+<div><label>Currency - For ALL Countries - Not South Africa Only</label><select id="currency" onchange="updateQuote()">
+<option value="R">South Africa - Rand (R)</option>
+<option value="$">USA / Zimbabwe - Dollar ($)</option>
+<option value="P">Botswana - Pula (P)</option>
+<option value="ZiG">Zimbabwe - ZiG (ZiG)</option>
+<option value="K">Zambia - Kwacha (K)</option>
+<option value="£">UK - Pound (£)</option>
+<option value="€">Europe - Euro (€)</option>
+<option value="₦">Nigeria - Naira (₦)</option>
+<option value="KSh">Kenya - Shilling (KSh)</option>
+<option value="MT">Mozambique - Metical (MT)</option>
+</select></div>
+<div><label>Company Logo</label><input type="file" id="logoInput" accept="image/*"></div>
+</div></div>
 
-  let rows = document.querySelectorAll('#items tr');
-  let sub = 0;
-  rows.forEach(r=>{
-    let qty = Number(r.querySelectorAll('input')[1].value || 0);
-    let price = Number(r.querySelectorAll('input')[2].value || 0);
-    let line = qty * price;
-    r.querySelector('.lineTotal').innerText = cur + ' ' + line.toFixed(2);
-    sub += line;
-  });
-  let vat = sub * 0.15;
-  let total = sub + vat;
-  let myCost = Number(document.getElementById('myCost').value || 0);
-  let profit = myCost === 0 ? 0 : total - myCost;
-  document.getElementById('subtotal').innerText = cur + ' ' + sub.toFixed(2);
-  document.getElementById('vat').innerText = cur + ' ' + vat.toFixed(2);
-  document.getElementById('grandTotal').innerText = cur + ' ' + total.toFixed(2);
-  let pEl = document.getElementById('profit');
-  pEl.innerText = cur + ' ' + profit.toFixed(2);
-  pEl.className = profit < 0 ? 'profit loss' : 'profit';
-  let margin = total > 0 ? (profit/total*100) : 0;
-  document.getElementById('margin').innerText = margin.toFixed(1) + '%';
-}
-function shareWA(){
-  let bizName = document.getElementById('bizName').value || 'Our Business';
-  let name = document.getElementById('custName').value || 'Customer';
-  let total = document.getElementById('grandTotal').innerText;
-  let job = document.getElementById('jobTitle').value || 'Job';
-  let text = `Hello ${name}, here is your Quotation from ${bizName} for: ${job}. Total: ${total}. Valid for 14 days. Thank you!`;
-  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-}
-calc();
+<div class="box"><h3>Customer Details</h3><div class="grid2">
+<div><label>Customer Name</label><input id="custName" placeholder="e.g. Mr Moyo"></div>
+<div><label>Job / Project</label><input id="jobTitle" placeholder="e.g. Build Boundary Wall"></div>
+<div><label>Customer Phone</label><input id="custPhone" placeholder="Phone"></div>
+<div><label>Customer Address</label><input id="custAddress" placeholder="Address"></div>
+</div></div>
+
+<div class="box"><h3>Items / Costing</h3><div id="items"></div>
+<button class="btn btn-grey no-print" onclick="addItem()" style="margin-top:10px">+ Add Item</button>
+<div style="margin-top:14px;max-width:380px;margin-left:auto">
+<div style="display:flex;justify-content:space-between;padding:6px 0"><span>Materials + Labour (Cost)</span><b id="costTotal">R 0</b></div>
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0"><span>Mark-up % (Profit)</span><span style="display:flex;gap:6px;align-items:center"><input id="markup" type="number" value="30" style="width:80px" oninput="updateQuote()"> <span>%</span></span></div>
+<div style="display:flex;justify-content:space-between;padding:6px 0"><span>Profit - Only You See This</span><b id="profitTotal" style="color:#16a34a">R 0</b></div>
+<div style="display:flex;justify-content:space-between;padding:10px 0;border-top:2px solid #111827;font-size:18px"><span>Total to Customer</span><b id="grandTotal">R 0</b></div>
+</div></div>
+
+<div class="box"><h3>Preview - What Customer Sees</h3><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead><tbody id="previewBody"></tbody></table><p style="text-align:right;font-size:18px"><b>Total: <span id="previewTotal">R 0</span></b></p><p style="font-size:13px;color:#6b7280">Valid for 14 days. Thank you for your business - Blessing Investment.</p></div>
+
+<div class="no-print" style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-dark" onclick="window.print()">Download / Print PDF</button><button class="btn btn-green" onclick="alert('Quotation saved.')">Save Quotation</button><button class="btn btn-grey" onclick="window.location.href='dashboard.html'">Back to Dashboard</button></div>
+</div>
+<script>
+let items=[{name:'Bricks',qty:1,price:5000},{name:'Cement',qty:1,price:3000},{name:'Labour',qty:1,price:2000}];
+function cur(){return document.getElementById('currency').value||'R';}
+function fmt(n){return cur()+' '+Number(n||0).toLocaleString();}
+function renderItems(){let el=document.getElementById('items');el.innerHTML='';items.forEach((it,i)=>{el.innerHTML+=`<div class="grid3" style="margin-bottom:8px"><div><label>Item Name</label><input value="${it.name}" oninput="items[${i}].name=this.value;updateQuote()"></div><div><label>Qty</label><input type="number" value="${it.qty}" oninput="items[${i}].qty=+this.value;updateQuote()"></div><div><label>Cost Price</label><input type="number" value="${it.price}" oninput="items[${i}].price=+this.value;updateQuote()"></div><div><label>Line Total</label><input readonly value="${fmt(it.qty*it.price)}"></div><button class="btn btn-red" onclick="items.splice(${i},1);renderItems();updateQuote()">X</button></div>`;});}
+function addItem(){items.push({name:'New Item',qty:1,price:0});renderItems();updateQuote();}
+function updateHeader(){document.getElementById('compNameShow').textContent=document.getElementById('compName').value||'Blessing Investment';document.getElementById('compInfo').textContent=(document.getElementById('compPhone').value||'Your Phone')+' | '+(document.getElementById('compEmail').value||'Your Email')+' | '+(document.getElementById('compAddress').value||'Your Address');}
+function updateQuote(){let cost=items.reduce((a,b)=>a+b.qty*b.price,0);let markup=+document.getElementById('markup').value||0;let profit=cost*markup/100;let total=cost+profit;document.getElementById('costTotal').textContent=fmt(cost);document.getElementById('profitTotal').textContent=fmt(profit);document.getElementById('grandTotal').textContent=fmt(total);let pb=document.getElementById('previewBody');pb.innerHTML='';items.forEach(it=>{let line=it.qty*it.price;let sell=line*(1+markup/100);pb.innerHTML+=`<tr><td>${it.name}</td><td>${it.qty}</td><td>${fmt(it.price*(1+markup/100))}</td><td>${fmt(sell)}</td></tr>`;});document.getElementById('previewTotal').textContent=fmt(total);document.getElementById('qDate').textContent=new Date().toLocaleDateString();renderItems();}
+document.getElementById('logoInput').addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);document.getElementById('logoPreview').innerHTML=`<img src="${url}">`;});
+renderItems();updateQuote();updateHeader();
 </script>
 </body>
 </html>

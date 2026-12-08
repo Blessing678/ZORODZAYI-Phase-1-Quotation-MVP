@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZORODZAYI - Login / Sign Up</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#111827;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.wrap{width:100%;max-width:420px;background:#fff;border-radius:16px;padding:24px}
+.logo{width:64px;height:64px;background:#111827;color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;margin:auto}
+h1{text-align:center;margin:12px 0 4px;font-size:28px}h1 span{color:#16a34a}
+p.sub{text-align:center;color:#6b7280;font-size:13px;margin:0 0 18px}
+.tabs{display:flex;background:#f3f4f6;border-radius:10px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;border:0;padding:11px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px;background:transparent}
+.tabs button.active{background:#111827;color:#fff}
+label{font-size:12px;color:#6b7280;display:block;margin-bottom:4px;margin-top:10px}
+input,select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
+.btn{width:100%;border:0;padding:13px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:15px;margin-top:16px}
+.btn-green{background:#16a34a;color:#fff}.btn-dark{background:#111827;color:#fff}
+.small{text-align:center;font-size:12px;color:#6b7280;margin-top:12px;line-height:1.5}
+.hide{display:none}
+.error{color:#dc2626;font-size:12px;margin-top:6px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="logo">Z</div>
+<h1>ZORO<span>DZAYI</span></h1>
+<p class="sub">Smart Business Platform<br>Quotations in under 5 minutes. For every small business.</p>
+
+<div class="tabs">
+<button id="tab-login" class="active" onclick="showTab('login')">Login</button>
+<button id="tab-signup" onclick="showTab('signup')">Sign Up</button>
+</div>
+
+<!-- LOGIN -->
+<div id="form-login">
+<label>Email</label><input id="loginEmail" type="email" placeholder="e.g. you@business.co.za">
+<label>Password</label><input id="loginPass" type="password" placeholder="Your password">
+<p class="error" id="loginError">Please fill Email and Password.</p>
+<button class="btn btn-dark" onclick="doLogin()">Login → Dashboard</button>
+<p class="small">No account? Click <b>Sign Up</b> on top.<br><a href="#" onclick="alert('Password reset will come in Phase 2. For now, create a new account.');return false;">Forgot Password?</a></p>
+</div>
+
+<!-- SIGN UP -->
+<div id="form-signup" class="hide">
+<label>Your Full Name</label><input id="suName" placeholder="e.g. Blessing Mutero">
+<label>Business Name</label><input id="suBiz" placeholder="e.g. Blessing Investment">
+<label>Phone</label><input id="suPhone" placeholder="e.g. 086 000 2672">
+<label>Email</label><input id="suEmail" type="email" placeholder="e.g. you@business.co.za">
+<label>Country / Currency</label><select id="suCurrency"><option>South Africa - Rand (R)</option><option>USA / Zimbabwe - Dollar ($)</option><option>Botswana - Pula (P)</option><option>Zimbabwe - ZiG (ZiG)</option><option>Zambia - Kwacha (K)</option><option>UK - Pound (£)</option><option>Europe - Euro (€)</option><option>Nigeria - Naira (₦)</option><option>Kenya - Shilling (KSh)</option><option>Mozambique - Metical (MT)</option></select>
+<label>Password</label><input id="suPass" type="password" placeholder="Create password - 6+ characters">
+<label>Confirm Password</label><input id="suPass2" type="password" placeholder="Repeat password">
+<p class="error" id="suError">Please fill Name, Business, Phone, Email and Password. Passwords must match.</p>
+<button class="btn btn-green" onclick="doSignup()">Create Account → Dashboard</button>
+<p class="small">By signing up, you agree to use ZORODZAYI for your business.<br>Your business info will appear on your quotations.</p>
+</div>
+
+<p class="small">Demo: For now, Login / Sign Up goes to Dashboard. Real login with password saving comes when we put it online.</p>
+</div>
+<script>
+function showTab(which){
+  document.getElementById('form-login').classList.toggle('hide', which!=='login');
+  document.getElementById('form-signup').classList.toggle('hide', which!=='signup');
+  document.getElementById('tab-login').classList.toggle('active', which==='login');
+  document.getElementById('tab-signup').classList.toggle('active', which==='signup');
+}
+function doLogin(){
+  var e=document.getElementById('loginEmail').value.trim();
+  var p=document.getElementById('loginPass').value.trim();
+  if(!e||!p){document.getElementById('loginError').style.display='block';return;}
+  document.getElementById('loginError').style.display='none';
+  localStorage.setItem('zorodzayi_user', JSON.stringify({email:e}));
+  window.location.href='dashboard.html';
+}
+function doSignup(){
+  var n=document.getElementById('suName').value.trim();
+  var b=document.getElementById('suBiz').value.trim();
+  var ph=document.getElementById('suPhone').value.trim();
+  var e=document.getElementById('suEmail').value.trim();
+  var p=document.getElementById('suPass').value;
+  var p2=document.getElementById('suPass2').value;
+  if(!n||!b||!ph||!e||!p||p!==p2){document.getElementById('suError').style.display='block';return;}
+  document.getElementById('suError').style.display='none';
+  localStorage.setItem('zorodzayi_user', JSON.stringify({name:n,business:b,phone:ph,email:e,currency:document.getElementById('suCurrency').value}));
+  alert('Welcome '+n+'! Your account for '+b+' is created. Going to Dashboard.');
+  window.location.href='dashboard.html';
+}
+</script>
+</body>
+</html>
