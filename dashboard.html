@@ -42,7 +42,18 @@ label{font-size:12px;color:#6b7280;display:block;margin-bottom:4px}input,select{
 <div class="cards"><div class="card"><small>Total Quotations</small><h3 style="margin:6px 0 0">3</h3></div><div class="card"><small>Total Revenue</small><h3 style="margin:6px 0 0">R 29,000</h3></div><div class="card"><small>Total Profit</small><h3 style="margin:6px 0 0">R 11,400</h3></div><div class="card"><small>Customers</small><h3 style="margin:6px 0 0">3</h3></div></div>
 <div class="box"><h3 style="margin:0 0 12px">Recent Quotations</h3><table><tr><th>Customer</th><th>Job</th><th>Total</th><th>Status</th></tr><tr><td><b>Mr Moyo</b></td><td>Build Boundary Wall</td><td>R 12,000</td><td><span class="pill pill-paid">Paid</span></td></tr><tr><td><b>Mrs Dube</b></td><td>Kitchen Renovation</td><td>R 16,000</td><td><span class="pill pill-pending">Pending</span></td></tr><tr><td><b>Mr Chuma</b></td><td>Roof Repair</td><td>R 1,000</td><td><span class="pill pill-draft">Draft</span></td></tr></table></div>
 </div>
-
+<div id="savedList"></div>
+<script>
+let saved = JSON.parse(localStorage.getItem('quotations') || '[]');
+let box = document.getElementById('savedList');
+if(saved.length === 0){
+  box.innerHTML = '<p>No quotations saved yet.</p>';
+} else {
+  saved.forEach((q, i) => {
+    box.innerHTML += '<p><b>Quotation ' + (i+1) + ' - ' + q.date + '</b><br>' + JSON.stringify(q.items) + '</p><hr>';
+  });
+}
+</script>
 <div id="page-quotation" class="section"><h2>New Quotation</h2><p style="color:#6b7280">Create a quotation in under 5 minutes.</p><div class="box"><p>1. Fill Business Settings once.<br>2. Open Quotation file.<br>3. Come back here to see it.</p><button class="btn btn-green" onclick="window.location.href='quotation.html'">Open Quotation Form →</button></div></div>
 <div id="page-customers" class="section"><h2>Customers</h2><div class="box"><p>Mr Moyo - R 12,000<br>Mrs Dube - R 16,000<br>Mr Chuma - R 1,000</p></div></div>
 <div id="page-invoices" class="section"><h2>Invoices</h2><div class="box"><p>Invoices will come in Phase 2.</p></div></div>
