@@ -50,7 +50,11 @@ if(saved.length === 0){
   box.innerHTML = '<p>No quotations saved yet.</p>';
 } else {
   saved.forEach((q, i) => {
-    box.innerHTML += '<p><b>Quotation ' + (i+1) + ' - ' + q.date + '</b><br>' + JSON.stringify(q.items) + '</p><hr>';
+    let nice = '';
+q.items.forEach(item => {
+  nice += item.name + ' - Qty: ' + item.qty + ' - Price: ' + item.price + '<br>';
+});
+box.innerHTML += '<p><b>Quotation ' + (i+1) + ' - ' + q.date + '</b><br>' + nice + '</p><hr>';
   });
 }
 </script>
